@@ -1,0 +1,49 @@
+digraph Architecture {
+    rankdir=LR;
+    graph [fontname="Helvetica", bgcolor="white", pad=0.5, splines=ortho, nodesep=0.6, ranksep=0.9];
+    node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", color="#1a2238", fontcolor="#1a2238"];
+    edge [fontname="Helvetica", fontsize=9, color="#1a2238", fontcolor="#1a2238"];
+
+    subgraph cluster_client {
+        label="Client";
+        style=dashed; color="#55607a"; fontcolor="#55607a";
+        Browser [label="User Browser", fillcolor="#edeff2"];
+    }
+
+    subgraph cluster_frontend {
+        label="Frontend  (React + Vite, served by nginx :80)";
+        style=dashed; color="#55607a"; fontcolor="#55607a";
+        SPA [label="Upload UI\nChat / Q&A UI", fillcolor="#fbeee0"];
+    }
+
+    subgraph cluster_backend {
+        label="Backend  (FastAPI + uvicorn :8000)";
+        style=dashed; color="#55607a"; fontcolor="#55607a";
+        API [label="REST API\n/documents  /query  /health", fillcolor="#eaf4ee"];
+        ING [label="Ingestion Pipeline\nextract -> chunk -> embed", fillcolor="#eaf4ee"];
+        RAGP [label="RAG Query Pipeline\nretrieve -> rank -> generate", fillcolor="#eaf4ee"];
+        EMB [label="Local Embedding Model\n(sentence-transformers)", fillcolor="#eaf4ee"];
+    }
+
+    subgraph cluster_data {
+        label="Data Layer";
+        style=dashed; color="#55607a"; fontcolor="#55607a";
+        DB [label="PostgreSQL + pgvector\ndocuments / chunks / query_logs", shape=cylinder, fillcolor="#e4e9f7"];
+    }
+
+    subgraph cluster_ext {
+        label="External (optional)";
+        style=dashed; color="#55607a"; fontcolor="#55607a";
+        LLM [label="OpenAI Chat\nCompletions API", fillcolor="#fceeee"];
+    }
+
+    Browser -> SPA [label="HTTPS"];
+    SPA -> API [label="REST / JSON"];
+    API -> ING;
+    API -> RAGP;
+    ING -> EMB;
+    RAGP -> EMB;
+    ING -> DB [label="store chunks"];
+    RAGP -> DB [label="vector search"];
+    RAGP -> LLM [label="optional", style=dashed];
+}

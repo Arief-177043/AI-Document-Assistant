@@ -1,0 +1,30 @@
+erDiagram
+    DOCUMENTS ||--o{ CHUNKS : "has many"
+
+    DOCUMENTS {
+        uuid id PK
+        varchar filename
+        varchar content_type
+        integer size_bytes
+        varchar status
+        text error_message
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CHUNKS {
+        uuid id PK
+        uuid document_id FK
+        integer chunk_index
+        text content
+        vector embedding "384-dim"
+        timestamp created_at
+    }
+
+    QUERY_LOGS {
+        uuid id PK
+        text question
+        text answer
+        uuid_array source_chunk_ids
+        timestamp created_at
+    }

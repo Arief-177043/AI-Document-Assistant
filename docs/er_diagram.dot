@@ -1,0 +1,45 @@
+digraph ER {
+    rankdir=LR;
+    graph [fontname="Helvetica", bgcolor="white", pad=0.4];
+    node [shape=plaintext, fontname="Helvetica"];
+    edge [fontname="Helvetica", fontsize=10, color="#1a2238"];
+
+    documents [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1a2238">
+        <TR><TD BGCOLOR="#1a2238"><FONT COLOR="white"><B>documents</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">PK  id : UUID</TD></TR>
+        <TR><TD ALIGN="LEFT">    filename : VARCHAR(512)</TD></TR>
+        <TR><TD ALIGN="LEFT">    content_type : VARCHAR(128)</TD></TR>
+        <TR><TD ALIGN="LEFT">    size_bytes : INTEGER</TD></TR>
+        <TR><TD ALIGN="LEFT">    status : VARCHAR(32)</TD></TR>
+        <TR><TD ALIGN="LEFT">    error_message : TEXT</TD></TR>
+        <TR><TD ALIGN="LEFT">    created_at : TIMESTAMP</TD></TR>
+        <TR><TD ALIGN="LEFT">    updated_at : TIMESTAMP</TD></TR>
+      </TABLE>
+    >];
+
+    chunks [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1a2238">
+        <TR><TD BGCOLOR="#1a2238"><FONT COLOR="white"><B>chunks</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">PK  id : UUID</TD></TR>
+        <TR><TD ALIGN="LEFT">FK  document_id : UUID</TD></TR>
+        <TR><TD ALIGN="LEFT">    chunk_index : INTEGER</TD></TR>
+        <TR><TD ALIGN="LEFT">    content : TEXT</TD></TR>
+        <TR><TD ALIGN="LEFT">    embedding : VECTOR(384)</TD></TR>
+        <TR><TD ALIGN="LEFT">    created_at : TIMESTAMP</TD></TR>
+      </TABLE>
+    >];
+
+    query_logs [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#1a2238">
+        <TR><TD BGCOLOR="#1a2238"><FONT COLOR="white"><B>query_logs</B></FONT></TD></TR>
+        <TR><TD ALIGN="LEFT">PK  id : UUID</TD></TR>
+        <TR><TD ALIGN="LEFT">    question : TEXT</TD></TR>
+        <TR><TD ALIGN="LEFT">    answer : TEXT</TD></TR>
+        <TR><TD ALIGN="LEFT">    source_chunk_ids : UUID[]</TD></TR>
+        <TR><TD ALIGN="LEFT">    created_at : TIMESTAMP</TD></TR>
+      </TABLE>
+    >];
+
+    documents -> chunks [label="1 : N  (ON DELETE CASCADE)", dir=none];
+}

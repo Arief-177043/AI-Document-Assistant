@@ -1,0 +1,19 @@
+Acme Robotics — Product FAQ
+
+Q: What is the battery life of the Acme Explorer robot?
+A: The Acme Explorer has a battery life of approximately 6 hours under
+typical mixed-terrain use, and up to 9 hours in low-power mode.
+
+Q: Is the Acme Explorer waterproof?
+A: The Acme Explorer is IP65 rated, meaning it is dust-tight and protected
+against low-pressure water jets. It is not designed for submersion.
+
+Q: What is the warranty period?
+A: All Acme Explorer units include a 2-year limited warranty covering
+manufacturing defects. Extended warranties up to 4 years are available at
+checkout.
+
+Q: How do I update the firmware?
+A: Firmware updates are delivered automatically over Wi-Fi when the robot
+is docked and charging. Manual updates can be triggered from the Acme
+Companion mobile app under Settings > Firmware.

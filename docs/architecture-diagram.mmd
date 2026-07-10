@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph Client
+        U[User Browser]
+    end
+
+    subgraph Frontend["Frontend — React + Vite (nginx:80)"]
+        FE[SPA: Upload UI / Chat UI]
+    end
+
+    subgraph Backend["Backend — FastAPI (uvicorn:8000)"]
+        API[REST API]
+        ING[Ingestion Pipeline\nextract -> chunk -> embed]
+        RAG[RAG Query Pipeline\nretrieve -> rank -> generate]
+        EMB[Local Embedding Model\nsentence-transformers]
+    end
+
+    subgraph External["External (optional)"]
+        LLM[OpenAI Chat Completions API]
+    end
+
+    subgraph Data["Database — PostgreSQL + pgvector"]
+        DB[(documents / chunks / query_logs)]
+    end
+
+    U -->|HTTPS| FE
+    FE -->|REST/JSON| API
+    API --> ING
+    API --> RAG
+    ING --> EMB
+    RAG --> EMB
+    ING --> DB
+    RAG --> DB
+    RAG -.optional.-> LLM
